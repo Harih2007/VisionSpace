@@ -1,3 +1,13 @@
+## Browser edition
+
+The default Vite build is a standalone interior studio. It includes six reference palettes, local photo comparison, editable 3D furniture layouts and browser-local saves. No account, API keys, model weights or server are required. Uploaded photos stay in the current tab.
+
+Run `npm ci` and `npm run dev` for development. Run `npm run build` to publish the contents of `dist/` on a static host or import this repository into Vercel using the Vite preset. Asset paths are relative so the same build works in a subdirectory.
+
+The original model-backed interface is still available locally with `npm run dev -- --mode full`. The following documentation describes that edition only.
+
+---
+
 # VisionSpace 🛋️✨
 
 VisionSpace is an AI-powered interior design application that transforms 2D room photos into stunning redesigns and interactive 3D workspaces. 
@@ -74,3 +84,4 @@ VisionSpace's pipelines rely on the heavy lifting of these open-source titans:
 
 ## 📝 License
 This project was initially built rapidly during a hackathon. Feel free to use the pipeline mappings and parametric 3D code for your own experimentation!
+
