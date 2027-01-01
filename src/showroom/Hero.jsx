@@ -47,14 +47,18 @@ export function Hero({
         onPointerUp={finish}
         onPointerCancel={() => (finger.current = null)}
       >
-        <img
-          className="roomArt"
-          key={room.slug}
-          alt={room.name + " interior"}
-          fetchPriority="high"
-          src={room.image}
-          draggable="false"
-        />
+        {rooms.map((r) => (
+          <img
+            key={r.slug}
+            className="roomArt"
+            alt={r.name + " interior"}
+            data-current={r.index === room.index}
+            aria-hidden={r.index !== room.index}
+            fetchPriority={r.index === room.index ? "high" : "low"}
+            src={r.image}
+            draggable="false"
+          />
+        ))}
         {compare && (
           <div className="splitView">
             <img

@@ -31,7 +31,71 @@ header#top {
 }
 .roomArt {
   z-index: -2;
-  animation: roomReveal 850ms var(--ease) both;
+}
+.spread > .roomArt {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.52s ease,
+    visibility 0s 0.52s;
+}
+.spread > .roomArt[data-current="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+  animation: roomFocus 0.88s var(--ease) both;
+}
+@keyframes roomFocus {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: none;
+  }
+}
+.spread[data-compare="true"] > .roomArt {
+  transition: none;
+  animation: none;
+}
+.spread:after {
+  transition: opacity 0.3s ease;
+}
+.splitView input:focus-visible {
+  outline: 0;
+}
+.splitView input::-webkit-slider-thumb,
+.compare input::-webkit-slider-thumb {
+  width: 42px;
+  height: 80px;
+}
+.spread .samples button:focus-visible {
+  outline-color: var(--ink);
+}
+.spread .useColors:focus-visible {
+  outline-color: var(--ink);
+}
+.spread .roomArt {
+  user-select: none;
+  pointer-events: none;
+}
+.editorial .reel button {
+  overflow: hidden;
+}
+.editorial .reel img {
+  min-width: 0;
+}
+.editorial .frameInfo h2 {
+  line-height: 1.08;
+}
+@media (max-width: 340px) {
+  .editorial .frameInfo {
+    align-items: start;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+.roomArt {
+  object-position: center;
 }
 .spread:after {
   z-index: -1;
@@ -336,12 +400,6 @@ header#top {
 .spread :focus-visible {
   outline: 2px solid white;
   outline-offset: 3px;
-}
-@keyframes roomReveal {
-  from {
-    transform: scale(1.055);
-    opacity: 0.45;
-  }
 }
 @keyframes typeset {
   from {

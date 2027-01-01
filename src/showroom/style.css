@@ -70,10 +70,7 @@ a,
 header,
 nav,
 footer,
-.copy,
 .kicker,
-.strip,
-.turn,
 .sectionHead,
 .tools,
 .photoBar,
@@ -137,15 +134,8 @@ footer a,
   border-radius: 20px;
 }
 
-.copy {
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 0;
-}
 .kicker,
-.strip span,
 .sectionHead > span,
-.label,
 .gallery span {
   font:
     12px/1.4 "Courier New",
@@ -540,15 +530,12 @@ dialog h2 {
     background: var(--ink);
     color: white;
   }
-  .saved:hover small,
-  .turn button:hover {
+  .saved:hover small {
     background: var(--paper);
     color: var(--ink);
   }
   nav a:hover,
-  .textLink:hover,
-  .gallery button:hover,
-  .pin:hover {
+  .gallery button:hover {
     color: var(--accent);
   }
   .gallery button:hover img {
@@ -660,9 +647,7 @@ dialog h2 {
   }
 }
 @media (max-width: 390px) {
-  .kicker,
-  .strip span,
-  .label {
+  .kicker {
     font-size: 11px;
   }
 
