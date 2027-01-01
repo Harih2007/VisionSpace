@@ -2,6 +2,7 @@ import { Component, lazy, Suspense, useRef, useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { rooms, initialLayout } from "./rooms";
 import "./style.css";
+import { Hero } from "./Hero";
 
 const Planner = lazy(() => import("./Planner"));
 const vaultKey = "visionspace.studio.v1";
@@ -187,79 +188,20 @@ function Studio() {
         </button>
       </header>
       <main>
-        <section className="cover" aria-label="Featured rooms">
-          <div className="copy">
-            <div className="kicker">
-              <i /> Interior design studio
-            </div>
-            <h1>
-              The room
-              <br />
-              <em>edit.</em>
-            </h1>
-            <p>
-              Find a palette, compare it with your space and arrange the
-              furniture in 3D.
-            </p>
-            <button className="primary" onClick={() => openStudio("Photo")}>
-              Open studio <Arrow />
-            </button>
-            <a href="#collection" className="textLink">
-              Browse the collection <Arrow />
-            </a>
-          </div>
-          <div className="coverArt">
-            <div className="heroPhoto">
-              <img
-                key={room.slug}
-                fetchPriority="high"
-                src={room.image}
-                alt={room.name + " interior reference"}
-              />
-              <div className="label">Nº {room.number} / 06</div>
-              <button
-                aria-label={"Save " + room.name}
-                className="pin"
-                onClick={save}
-              >
-                <Bookmark full={stored} />
-              </button>
-              <div className="legend" aria-live="polite">
-                <h2>{room.name}</h2>
-                <span>{room.description}</span>
-              </div>
-              <div className="turn">
-                <button
-                  aria-label="Previous room"
-                  onClick={() => select(index - 1)}
-                >
-                  <Arrow back />
-                </button>
-                <button
-                  aria-label="Next room"
-                  onClick={() => select(index + 1)}
-                >
-                  <Arrow />
-                </button>
-              </div>
-            </div>
-            <div className="strip">
-              <span>Palette</span>
-              {colors.map((color, i) => (
-                <button
-                  key={i}
-                  aria-label={"Edit color " + color}
-                  style={{ background: color }}
-                  onClick={() => {
-                    choose(i);
-                    openStudio("Photo");
-                  }}
-                />
-              ))}
-              <code>{colors[chosen].toUpperCase()}</code>
-            </div>
-          </div>
-        </section>
+        <Hero
+          {...{
+            room,
+            select,
+            openStudio,
+            colors,
+            choose,
+            chosen,
+            save,
+            stored,
+            Arrow,
+            Bookmark,
+          }}
+        />
         <section id="collection">
           <div className="sectionHead">
             <h2>The collection</h2>

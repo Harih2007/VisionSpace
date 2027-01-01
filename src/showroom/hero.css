@@ -1,0 +1,553 @@
+header#top {
+  border: 0;
+  height: clamp(76px, 10svh, 102px);
+}
+.editorial {
+  --gutter: clamp(32px, 4.5vw, 88px);
+}
+.spread {
+  isolation: isolate;
+  position: relative;
+  min-height: clamp(520px, 75svh, 960px);
+  background: #504236;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #fffaf0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 60px;
+  touch-action: pan-y pinch-zoom;
+}
+.roomArt,
+.spread:after,
+.splitView,
+.splitView input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.roomArt {
+  z-index: -2;
+  animation: roomReveal 850ms var(--ease) both;
+}
+.spread:after {
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #17120dc7, transparent 72%),
+    linear-gradient(0deg, #110c074a, transparent 64%, #130e0938);
+}
+.mast,
+.topTools,
+.coverLinks,
+.film,
+.frameInfo,
+.reel,
+.turnPage,
+.notation,
+.samples,
+.issue,
+.useColors,
+.roomLabels {
+  display: flex;
+  align-items: center;
+}
+.mast,
+.film,
+.notation,
+.useColors,
+.roomLabels {
+  justify-content: space-between;
+}
+.mast {
+  padding: clamp(24px, 2.6vw, 46px) clamp(24px, 2.6vw, 46px) 0 var(--gutter);
+  pointer-events: none;
+  z-index: 4;
+}
+.topTools {
+  gap: 9px;
+  pointer-events: auto;
+}
+.issue,
+.notation,
+.frameInfo span {
+  font:
+    12px/1.3 "Courier New",
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.issue {
+  gap: 12px;
+  text-shadow: 0 1px 5px #0008;
+}
+.issue i {
+  background: #ffad80;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #ffad8026;
+}
+.glass {
+  color: white;
+  min-height: 46px;
+  border-radius: 60px;
+  padding: 0 18px;
+  font-size: 14px;
+  gap: 10px;
+  background: #211b1796;
+  backdrop-filter: blur(12px);
+  border: 1px solid #ffffff57;
+}
+.glass.mark,
+.turnPage button {
+  width: 46px;
+  height: 46px;
+  justify-content: center;
+  border-radius: 50%;
+  padding: 0;
+}
+.headline {
+  padding: 0 0 var(--gutter) var(--gutter);
+  transition:
+    opacity 0.3s,
+    translate 0.5s var(--ease);
+}
+.headline h1 {
+  margin: 0;
+  font-size: clamp(88px, min(9.9vw, 17svh), 184px);
+  line-height: 0.84;
+  letter-spacing: -0.073em;
+  text-wrap: nowrap;
+  font-weight: 400;
+  animation: typeset 0.82s var(--ease) both;
+}
+.headline em {
+  display: block;
+  color: #ffd4b3;
+  font-weight: 400;
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.07em;
+  padding-right: 12px;
+  animation: typeset 0.85s 0.09s var(--ease) both;
+}
+.headline p {
+  font-size: clamp(16px, 1.25vw, 22px);
+  color: #fffbf4;
+  line-height: 1.42;
+  letter-spacing: -0.013em;
+  max-width: 33ch;
+  margin: clamp(22px, 3.4svh, 40px) 0;
+  text-shadow: 0 1px 5px #0004;
+  animation: rise 0.7s 0.15s var(--ease) both;
+}
+.coverLinks {
+  gap: 28px;
+  animation: rise 0.68s 0.2s var(--ease) both;
+}
+.headline .primary {
+  color: #32261e;
+  background: var(--paper);
+  margin: 0;
+  font-weight: 500;
+}
+.planLink {
+  font-size: 15px;
+  min-height: 48px;
+  gap: 8px;
+}
+.planLink svg {
+  transition: rotate 0.44s var(--ease);
+}
+.sampleBook {
+  position: absolute;
+  bottom: 7%;
+  right: 5%;
+  width: clamp(225px, 18vw, 320px);
+  rotate: 4deg;
+  transition:
+    opacity 0.28s,
+    translate 0.38s var(--ease),
+    rotate 0.42s var(--ease);
+}
+.sampleBook:before,
+.samplePaper {
+  background: #fffaf0;
+  color: var(--ink);
+  box-shadow:
+    0 12px 30px #190d0629,
+    0 2px 4px #190d0614;
+  border-radius: 3px;
+}
+.sampleBook:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #dfd6c3;
+  rotate: -10deg;
+  translate: -7% -2%;
+  z-index: -1;
+}
+.samplePaper {
+  padding: 18px 16px 10px;
+}
+.notation {
+  font-size: 11px;
+  color: #635244;
+}
+.samples {
+  padding: 14px 0 3px;
+}
+.samples button {
+  flex: 1;
+  height: clamp(64px, 5.8vw, 100px);
+  transition:
+    transform 0.3s var(--ease),
+    background-color 0.45s var(--ease);
+}
+.useColors {
+  min-height: 40px;
+  width: 100%;
+  font-size: 14px;
+}
+.useColors svg {
+  rotate: -37deg;
+}
+.spread[data-compare="true"] :is(.headline, .sampleBook) {
+  opacity: 0;
+  translate: 0 14px;
+  pointer-events: none;
+}
+.spread[data-compare="true"]:after {
+  opacity: 0;
+}
+.spread[data-compare="true"] .issue {
+  visibility: hidden;
+}
+.spread[data-compare="true"] .roomArt {
+  animation: none;
+}
+.splitView {
+  z-index: 2;
+  isolation: isolate;
+  animation: rise 0.4s var(--ease);
+}
+.splitView .roomArt {
+  clip-path: inset(0 0 0 var(--divide));
+}
+.splitView input {
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+  touch-action: pan-y;
+}
+.divider {
+  position: absolute;
+  height: 100%;
+  left: var(--divide);
+  width: 2px;
+  background: white;
+  pointer-events: none;
+}
+.divider span {
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+  display: flex;
+  padding: 16px 9px;
+  background: var(--paper);
+  border-radius: 100%;
+  color: var(--ink);
+  box-shadow: 0 1px 14px #0003;
+}
+.splitView:focus-within .divider span {
+  outline: 3px solid var(--accent);
+}
+.roomLabels {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 90px 4% 4%;
+  background: linear-gradient(transparent, #120e0aca);
+  font:
+    clamp(19px, 2.65vw, 52px) Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  pointer-events: none;
+}
+.film {
+  padding: clamp(18px, 3svh, 40px) 0;
+  gap: 20px;
+}
+.frameInfo {
+  gap: clamp(18px, 2.4vw, 42px);
+  width: 36%;
+}
+.frameInfo span {
+  color: var(--gray);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.frameInfo i {
+  font-style: normal;
+  color: var(--accent);
+}
+.frameInfo h2 {
+  font-size: clamp(23px, 2.3vw, 46px);
+  letter-spacing: -0.04em;
+  animation: rise 0.45s var(--ease);
+}
+.reel {
+  gap: 9px;
+  margin-right: auto;
+}
+.reel button {
+  height: clamp(42px, 4.5vw, 68px);
+  aspect-ratio: 1.25;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  opacity: 0.68;
+  transition:
+    opacity 0.35s,
+    transform 0.35s var(--ease),
+    border-color 0.35s;
+}
+.reel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.reel [aria-pressed="true"] {
+  border-color: var(--accent);
+  opacity: 1;
+}
+.turnPage {
+  gap: 9px;
+}
+.turnPage button {
+  border: 1px solid #c8c3b8;
+}
+.spread :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+@keyframes roomReveal {
+  from {
+    transform: scale(1.055);
+    opacity: 0.45;
+  }
+}
+@keyframes typeset {
+  from {
+    clip-path: inset(0 -5% 105% -5%);
+    translate: 0 14px;
+  }
+  to {
+    clip-path: inset(-25% -5% -25% -5%);
+    translate: 0;
+  }
+}
+@media (hover: hover) {
+  .turnPage button:hover,
+  .headline .primary:hover {
+    background: var(--accent);
+    color: white;
+  }
+  .glass:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .sampleBook:hover {
+    rotate: 0deg;
+    translate: 0 -6px;
+  }
+  .samples button:hover {
+    transform: translateY(-6px);
+  }
+  .reel button:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  .planLink:hover svg {
+    rotate: 25deg;
+  }
+}
+@media (max-width: 960px) {
+  .film {
+    gap: 12px;
+  }
+  .frameInfo {
+    width: auto;
+    gap: 12px;
+  }
+  .reel {
+    margin: 0;
+    gap: 4px;
+  }
+  .sampleBook {
+    width: 200px;
+    right: 4%;
+  }
+  .headline h1 {
+    font-size: clamp(72px, 10vw, 96px);
+  }
+}
+@media (max-width: 740px) {
+  header#top {
+    height: 70px;
+  }
+  .editorial {
+    --gutter: 6vw;
+  }
+  .spread {
+    min-height: clamp(444px, 68svh, 650px);
+    gap: 90px;
+    border-radius: 10px;
+  }
+  .spread:after {
+    background: linear-gradient(0deg, #140e09d9, transparent 95%);
+  }
+  .sampleBook,
+  .issue {
+    display: none;
+  }
+  .mast {
+    justify-content: flex-end;
+    padding: 16px 16px 0;
+  }
+  .glass {
+    min-height: 44px;
+    font-size: 13px;
+    padding: 0 14px;
+  }
+  .headline {
+    padding: 0 var(--gutter) 30px;
+  }
+  .headline h1 {
+    font-size: clamp(58px, 16.9vw, 96px);
+  }
+  .headline p {
+    font-size: 16px;
+    max-width: 30ch;
+    margin: 20px 0;
+  }
+  .headline .primary {
+    padding: 0 17px;
+    height: 48px;
+    font-size: 14px;
+    gap: 12px;
+  }
+  .coverLinks {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .planLink {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .film {
+    flex-wrap: wrap;
+    gap: 12px 5px;
+    padding: 16px 0 24px;
+  }
+  .frameInfo h2 {
+    font-size: clamp(21px, 5.7vw, 32px);
+  }
+  .frameInfo span {
+    font-size: 11px;
+  }
+  .turnPage button {
+    width: 42px;
+    height: 42px;
+  }
+  .reel {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .reel button {
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 1.06;
+    height: auto;
+    max-height: 72px;
+  }
+  .reel img {
+    min-width: 0;
+  }
+  .roomLabels {
+    font-size: clamp(16px, 4.6vw, 28px);
+    padding: 64px 5% 18px;
+  }
+}
+@media (max-width: 375px) {
+  .turnPage {
+    gap: 3px;
+  }
+  .frameInfo {
+    gap: 6px;
+  }
+  .frameInfo h2 {
+    font-size: 20px;
+  }
+  .turnPage button {
+    width: 37px;
+    height: 37px;
+  }
+  .coverLinks {
+    gap: 11px;
+  }
+  .planLink,
+  .headline .primary {
+    font-size: 13px;
+  }
+  .headline .primary {
+    padding: 0 12px;
+    gap: 7px;
+  }
+}
+.paletteTrigger {
+  display: none;
+}
+@media (max-width: 740px) {
+  .paletteTrigger:not([hidden]) {
+    display: grid;
+    place-items: center;
+    margin-right: auto;
+    padding: 0;
+    width: 44px;
+    pointer-events: auto;
+  }
+  .paletteTrigger span {
+    display: block;
+    width: 24px;
+    height: 24px;
+    border-radius: 100%;
+    border: 1px solid #fff8;
+  }
+  .sampleBook[data-open="true"] {
+    display: block;
+    top: 75px;
+    bottom: auto;
+    left: 6%;
+    width: min(80%, 280px);
+    rotate: 0deg;
+    z-index: 5;
+    animation: rise 0.3s var(--ease);
+  }
+  .sampleBook:before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
